@@ -22,7 +22,9 @@ export class CornPurchaseComponent {
         this.totalQuantity += this.quantity; 
       },
       error: (error) => {
-        this.errorMessage = error.message;
+        this.errorMessage = error?.error?.message ||
+        error?.error ;
+;
         this.showErrorModal(this.errorMessage);
       }
     });
